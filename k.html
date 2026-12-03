@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iKřížovky: otevřít křížovku</title>
+  <meta name="description" content="Otevřete křížovku z výtisku přímo v aplikaci iKřížovky.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="ikona.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styl.css">
+</head>
+<body>
+<main>
+  <header>
+    <img src="ikona.svg" alt="Ikona aplikace iKřížovky">
+    <div>
+      <p class="kicker">Pro iPhone a iPad</p>
+      <h1>iKřížovky</h1>
+    </div>
+  </header>
+
+  <p>Tuto křížovku si můžete dohrát přímo v aplikaci, i s nápovědou a kontrolou.</p>
+  <p><a class="button" id="open" href="ikrizovky://krizovky">Otevřít křížovku v aplikaci</a></p>
+
+  <h2>Aplikaci ještě nemáte?</h2>
+  <p>iKřížovky jsou klasické české švédské křížovky s legendou v mřížce a tajenkou, jak je znáte z časopisů. Bez reklam, bez účtu a bez připojení k internetu, přes 150 křížovek je zdarma.</p>
+  <p><a class="button" href="https://apps.apple.com/cz/app/id6817688242">Stáhnout z App Store</a></p>
+
+  <footer>
+    <p>© 2026 Jiří Samek a Gabriela Vymazalová</p>
+  </footer>
+</main>
+<script>
+  // Id křížovky z adresy: jen malá písmena a–z, číslice a pomlčka.
+  var id = (new URLSearchParams(location.search).get("id") || "").toLowerCase();
+  var valid = /^[a-z0-9-]{1,64}$/.test(id);
+  if (valid) {
+    var link = "ikrizovky://krizovka/" + id;
+    document.getElementById("open").href = link;
+    // Na iPhonu a iPadu zkusíme aplikaci otevřít rovnou.
+    var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if (ios) location.href = link;
+  }
+</script>
+</body>
+</html>
