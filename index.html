@@ -1,61 +1,502 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>iKřížovky: podpora</title>
-  <meta name="description" content="iKřížovky: klasické české švédské křížovky s tajenkou pro iPhone a iPad.">
-  <link rel="icon" href="ikona.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styl.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iKřížovky</title>
+<meta name="claude:search" content="Webová stránka aplikace iKřížovky pro iPhone a iPad s hratelnou ukázkovou švédskou křížovkou přímo na stránce. Návštěvník vyluští malou křížovku s legendami v mřížce a tajenkou, prohlédne si snímky aplikace, funkce, balíčky a časté otázky. Světlý vzhled s pastelově modrou jako v aplikaci, prezentační stránka a podpora v jednom.">
+<meta name="description" content="iKřížovky: klasické české švédské křížovky s tajenkou pro iPhone a iPad. Přes 150 křížovek zdarma, bez reklam, bez účtu a offline. Vyzkoušejte si křížovku rovnou tady.">
+<meta property="og:title" content="iKřížovky: švédské křížovky jako z časopisu">
+<meta property="og:description" content="České švédské křížovky s tajenkou pro iPhone a iPad. Bez reklam, bez účtu, offline.">
+<link rel="icon" href="ikona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikona.svg">
+<meta name="apple-itunes-app" content="app-id=6817688242">
+<style>
+:root{color-scheme:light dark;--f:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",system-ui,sans-serif;
+--bg:light-dark(#f3f2f2,#161515);--card:light-dark(#fff,#201e1e);--surf:light-dark(#eae9e9,#2b2929);
+--ink:light-dark(#201e1d,#f3f2f2);--mut:light-dark(#605d5d,#a8a4a4);
+--acc:#9cc3ea;--acct:light-dark(#2f5f8f,#9cc3ea);--hero:light-dark(#9cc3ea,#1c2733);--heroink:light-dark(#201e1d,#f3f2f2);
+--gl:light-dark(#bab6b6,#3f3c3c);--gb:light-dark(#201e1d,#8a8686);--cell:light-dark(#fff,#1f1d1d);
+--lg:light-dark(#eae9e9,#2b2929);--lgt:light-dark(#444141,#cfcaca);--lga:light-dark(#9b9797,#6f6b6b);
+--lgs:light-dark(#c3dcf5,#2f4a66);--lgst:light-dark(#1f4368,#dcebfa);--word:light-dark(#dcebfa,#243647);
+--sol:light-dark(#eef5fc,#1c2733);--bad:light-dark(#c62828,#ff6b6b);--rev:light-dark(#8e6bbf,#b79ce0);
+--key:light-dark(#fff,#2e2c2c);--keya:light-dark(#eef5fc,#243647);--keyat:light-dark(#1f4368,#dcebfa);--keys:light-dark(#dcdada,#3a3737);
+--paper:light-dark(#f3ebda,#211d17);--paperink:light-dark(#2a221a,#f3ebda);
+--adv:#2e6b4f;--gold:#e9c46a;--red:#a3262f;
+--sh:0 1px 2px rgba(45,43,43,.14),0 12px 32px rgba(45,43,43,.12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--acct)}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,6vw,64px)}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:20px;letter-spacing:-.01em}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin-inline:auto}
+.lead{font-size:clamp(17px,1.6vw,20px);max-width:36em}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;background:var(--ink);color:var(--bg);font-weight:800;font-size:17px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{opacity:.9}
+.btn.l{background:var(--acc);color:#201e1d}
+:focus-visible{outline:3px solid var(--acct);outline-offset:2px}
+
+/* horní lišta */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:2px solid var(--ink)}
+nav .in{display:flex;align-items:center;gap:20px;min-height:64px;padding-inline:max(5vw,16px);max-width:none}
+nav .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+nav .brand img{width:36px;height:36px;border-radius:8px}
+nav .links{display:flex;gap:22px;margin-left:auto}
+nav .links a{color:var(--ink);text-decoration:none;font-weight:600;font-size:16px}
+nav .links a:hover{color:var(--acct)}
+nav .btn{min-height:44px;font-size:15px;padding:0 16px}
+@media(max-width:760px){nav .links{display:none}nav .btn{margin-left:auto}}
+
+/* úvod s hrou */
+#hra{background:var(--hero);color:var(--heroink)}
+#hra .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:clamp(28px,5vw,72px);align-items:start}
+#hra .in>div:first-child{padding-top:clamp(0px,5vw,72px)}
+@media(max-width:860px){#hra .in{grid-template-columns:minmax(0,1fr)}}
+#hra h1{margin-bottom:20px}
+#hra .lead{margin:0 0 28px}
+.ticks{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:10px;font-weight:600}
+.ticks li{display:flex;gap:10px;align-items:center}
+.ticks li::before{content:"";width:22px;height:22px;flex:none;background:var(--heroink);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/contain no-repeat}
+.try{font-size:15px;margin:0 0 10px;font-weight:600;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.try span{opacity:.75;font-weight:500}
+
+.game{background:var(--card);color:var(--ink);box-shadow:var(--sh);padding:14px;position:relative;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--gl);border:2px solid var(--gb)}
+.grid>*{aspect-ratio:1;overflow:hidden;border:0;padding:0;margin:0;font-family:inherit;color:var(--ink)}
+.lt{background:var(--cell);font-size:clamp(22px,6vw,30px);font-weight:600;cursor:pointer;display:grid;place-items:center}
+.lt.s{background:var(--sol)}
+.lt.w{background:var(--word)}
+.lt.c{background:var(--acc);color:#201e1d}
+.lt.x{color:var(--bad);text-decoration:line-through 2px}
+.lt.r{color:var(--rev)}
+.lg{background:var(--lg);display:flex;flex-direction:column;position:relative}
+.lg.corner{display:grid;place-items:center;font-weight:800;font-size:clamp(18px,4.6vw,24px);color:var(--acct)}
+.pt{flex:1;min-height:0;border:0;background:none;padding:1px 2px 6px;font:600 clamp(8.5px,2.3vw,11.5px)/1.12 var(--f);color:var(--lgt);cursor:pointer;display:grid;place-items:center;text-align:center;hyphens:auto;-webkit-hyphens:auto;position:relative;width:100%}
+.pt.sl{font-weight:800;color:var(--acct)}
+.pt.b{border-top:1px solid var(--gl)}
+.pt.on{background:var(--lgs);color:var(--lgst)}
+.pt i{position:absolute;width:0;height:0;border:3.5px solid transparent}
+.pt i.d{bottom:1px;left:50%;margin-left:-3.5px;border-top:4px solid var(--lga);border-bottom:0}
+.pt i.r{right:1px;top:50%;margin-top:-3.5px;border-left:4px solid var(--lga);border-right:0}
+.dot{position:absolute;inset:0;display:grid;place-items:center;color:var(--lgt);font-size:14px}
+.taj{margin:12px 2px 0;font-size:16px;font-weight:600}
+.taj b{color:var(--acct);letter-spacing:.18em;font-weight:800}
+.bar{display:flex;align-items:center;gap:8px;margin:8px 2px 10px}
+.bar div{flex:1}
+.bar small{display:block;color:var(--acct);font-size:13px;font-weight:700}
+.bar strong{display:block;font-size:clamp(18px,2.4vw,22px);line-height:1.15;font-weight:800}
+.rb{width:44px;height:44px;border-radius:50%;border:0;background:var(--surf);color:var(--ink);font-size:20px;cursor:pointer;flex:none;display:grid;place-items:center}
+.kb{display:grid;gap:6px}
+.kb div{display:flex;gap:5px;justify-content:center}
+.kb button{flex:1;max-width:44px;height:44px;border:0;border-radius:6px;background:var(--key);color:var(--ink);font:500 19px/1 var(--f);cursor:pointer;box-shadow:0 1px 0 rgba(0,0,0,.25);padding:0}
+.kb .a button{background:var(--keya);color:var(--keyat);font-weight:600}
+.kb .bs{background:var(--keys);max-width:66px;flex:1.5}
+.kb{background:var(--surf);padding:8px 5px;margin:0 -14px -14px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px}
+.tools button{min-height:40px;padding:0 14px;border:1.5px solid var(--ink);background:none;color:var(--ink);font:600 15px var(--f);cursor:pointer}
+.tools button:hover{background:var(--surf)}
+#win{position:absolute;inset:0;background:color-mix(in srgb,var(--card) 94%,transparent);display:flex;flex-direction:column;justify-content:center;padding:28px;gap:14px}
+#win[hidden]{display:none}
+#win p{margin:0}
+#win .q{font-size:clamp(26px,4vw,34px);font-weight:800;line-height:1.15;letter-spacing:-.01em}
+#win .q b{background:var(--acc);color:#201e1d;padding:0 6px}
+#win .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+
+/* snímky */
+#funkce .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+#funkce .head p{margin:12px 0 0;color:var(--mut);max-width:34em}
+.arrows{display:flex;gap:8px}
+.shots{display:flex;gap:clamp(16px,2.5vw,32px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.shots figure{margin:0;flex:0 0 clamp(220px,24vw,270px);scroll-snap-align:start}
+.shots img{border-radius:28px;box-shadow:var(--sh);background:var(--card);aspect-ratio:600/1304;width:100%}
+.shots figcaption{margin-top:16px}
+.shots figcaption b{display:block;font-size:19px;letter-spacing:-.01em}
+.shots figcaption span{color:var(--mut);font-size:16px}
+
+/* skupiny funkcí */
+#vse{background:var(--card)}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:36px}
+@media(max-width:1000px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols section{border-top:2px solid var(--ink);padding-top:14px}
+.cols ul{margin:12px 0 0;padding-left:1.1em;color:var(--ink);font-size:16px}
+.cols li{margin-bottom:6px}
+.cols li::marker{color:var(--acct)}
+
+/* čísla */
+#cisla{background:var(--ink);color:var(--bg)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+@media(max-width:800px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.nums div{border-top:2px solid var(--acc);padding-top:14px}
+.nums b{display:block;font-size:clamp(44px,6vw,72px);line-height:1;letter-spacing:-.03em;color:var(--acc)}
+.nums span{display:block;margin-top:8px;font-size:17px;font-weight:600}
+
+/* advent */
+#advent{background:var(--adv);color:#fff}
+#advent[hidden]{display:none}
+#advent .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+@media(max-width:860px){#advent .in{grid-template-columns:minmax(0,1fr)}}
+#advent p{max-width:32em}
+.cal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.cal span{aspect-ratio:1;display:grid;place-items:center;font-weight:800;font-size:clamp(16px,2.2vw,22px);background:#1f5a41;color:#cfe3d8;border:1.5px solid rgba(255,255,255,.18)}
+.cal span.o{background:#fbf6ea;color:var(--adv);border-color:var(--gold)}
+.cal span.t{background:var(--gold);color:#1f5a41;border-color:var(--gold)}
+.cal span.x{background:var(--red);color:#fff;border-color:var(--gold)}
+
+/* balíčky */
+#balicky{background:var(--paper);color:var(--paperink)}
+.packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,28px);margin-top:36px}
+@media(max-width:800px){.packs{grid-template-columns:minmax(0,1fr)}}
+.packs article{background:light-dark(#fbf6ea,#2a251d);padding:24px;border-top:4px solid var(--paperink)}
+.packs article b{display:block;font-size:44px;line-height:1;letter-spacing:-.03em}
+.packs article h3{margin:14px 0 6px}
+.packs article p{margin:0;font-size:16px}
+.note{margin-top:28px;font-size:17px;font-weight:600}
+
+/* podpora */
+#podpora .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+@media(max-width:860px){#podpora .in{grid-template-columns:minmax(0,1fr)}}
+.mail{background:var(--card);padding:24px;box-shadow:var(--sh);margin-top:24px}
+.mail a{font-size:20px;font-weight:800;overflow-wrap:anywhere}
+.mail p{margin:8px 0 0;color:var(--mut);font-size:16px}
+.faq h3{margin:28px 0 4px;font-size:15px;color:var(--acct);font-weight:700;letter-spacing:0}
+.faq h3:first-child{margin-top:0}
+details{border-bottom:1px solid var(--gl)}
+summary{cursor:pointer;padding:14px 32px 14px 0;font-weight:700;list-style:none;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:10px;font-size:24px;font-weight:400;color:var(--acct)}
+details[open] summary::after{content:"−"}
+details p{margin:0 0 16px;color:var(--ink)}
+
+footer{border-top:2px solid var(--ink);color:var(--mut);font-size:15px}
+footer .in{display:flex;gap:24px 48px;flex-wrap:wrap;justify-content:space-between}
+footer p{margin:0 0 8px;max-width:44em}
+footer .brand{display:flex;gap:10px;align-items:center;color:var(--ink);font-weight:800;font-size:18px;margin-bottom:10px}
+footer .brand img{width:32px;height:32px;border-radius:7px}
+</style>
 </head>
 <body>
-<main>
-  <header>
-    <img src="ikona.svg" alt="Ikona aplikace iKřížovky">
-    <div>
-      <p class="kicker">Pro iPhone a iPad</p>
-      <h1>iKřížovky</h1>
+
+<nav aria-label="Hlavní">
+  <div class="in">
+    <a class="brand" href="#hra"><img src="ikona.svg" alt="">iKřížovky</a>
+    <div class="links">
+      <a href="#hra">Vyzkoušet</a>
+      <a href="#funkce">Funkce</a>
+      <a href="#balicky">Balíčky</a>
+      <a href="#podpora">Podpora</a>
     </div>
-  </header>
-
-  <p>Klasické české švédské křížovky s legendou v mřížce a tajenkou, jak je znáte z časopisů. V moderním a přehledném kabátě, bez reklam, bez účtu a bez připojení k internetu. Přes 150 křížovek je zdarma, další jsou v balíčcích.</p>
-
-  <h2>Podpora</h2>
-  <p>Našli jste chybu v křížovce, špatnou legendu nebo máte nápad na vylepšení? Napište nám:</p>
-  <div class="card">
-    <p style="margin:0"><a href="mailto:jismk9@gmail.com">jismk9@gmail.com</a></p>
-    <p class="muted" style="margin:6px 0 0">Uveďte prosím číslo křížovky (je v levém horním rohu mřížky) a model zařízení.</p>
+    <a class="btn" href="https://apps.apple.com/cz/app/id6817688242">Stáhnout</a>
   </div>
+</nav>
 
-  <h2>Časté otázky</h2>
-  <p><strong>Jak psát písmena s diakritikou?</strong><br>
-  Použijte řádek Á Č Ě Í Ř Š Ú Ů Ý Ž nad klávesnicí, nebo podržte písmeno (například podržením E nabídnete É a Ě). Na křížení musí diakritika přesně sedět, Ř je jiné písmeno než R.</p>
-  <p><strong>Jak přepnout směr slova?</strong><br>
-  Klepněte znovu na stejné políčko, nebo klepněte přímo na legendu.</p>
-  <p><strong>Ztratí se můj postup?</strong><br>
-  Rozehrané křížovky se ukládají automaticky v zařízení a zálohují do vašeho iCloudu, takže se přenesou i na další iPhone nebo iPad se stejným Apple účtem. Zálohu můžete vypnout v Nastavení.</p>
-  <p><strong>Potřebuje aplikace internet?</strong><br>
-  Ke hraní ne, všechny křížovky jsou součástí aplikace. Internet je potřeba jen při nákupu balíčku.</p>
+<header id="hra" class="band">
+  <div class="in">
+    <div>
+      <h1>Švédské křížovky jako z časopisu</h1>
+      <p class="lead">Legenda přímo v mřížce, tajenka s příslovím a čeština i s háčky a čárkami. Pro iPhone a iPad, v moderním a přehledném kabátě.</p>
+      <a class="btn" href="https://apps.apple.com/cz/app/id6817688242">Stáhnout v App Storu</a>
+      <ul class="ticks">
+        <li>Přes 150 křížovek zdarma</li>
+        <li>Bez reklam a bez účtu</li>
+        <li>Luštíte i bez internetu</li>
+      </ul>
+    </div>
+    <div>
+      <p class="try">Zkuste si ji rovnou tady <span>Křížovka č. 1 z aplikace</span></p>
+      <div class="game" id="game">
+        <div class="grid" id="grid" role="grid" aria-label="Ukázková křížovka"></div>
+        <p class="taj" id="taj"></p>
+        <div class="bar">
+          <button class="rb" id="prev" aria-label="Předchozí legenda">‹</button>
+          <div><small id="dir"></small><strong id="clue"></strong></div>
+          <button class="rb" id="next" aria-label="Další legenda">›</button>
+        </div>
+        <div class="tools">
+          <button id="chk">Zkontrolovat</button>
+          <button id="rev">Odhalit písmeno</button>
+          <button id="rst">Začít znovu</button>
+        </div>
+        <div class="kb" id="kb"></div>
+        <div id="win" hidden>
+          <p><b>Vyřešeno!</b> Tajenka zní:</p>
+          <p class="q">„Kdo hledá, <b>najde</b>.“</p>
+          <p>V aplikaci na vás čeká přes 150 dalších křížovek a každý den nová denní.</p>
+          <div class="row">
+            <a class="btn" href="https://apps.apple.com/cz/app/id6817688242">Stáhnout iKřížovky</a>
+            <button class="btn l" id="again">Luštit znovu</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
 
-  <h2>Balíčky křížovek</h2>
-  <p><strong>Co je v balíčku?</strong><br>
-  70 nových křížovek všech obtížností, malé i velké mřížky. Balíček Historie je celý o dějinách. Balíčky najdete v záložce Křížovky.</p>
-  <p><strong>Je to předplatné?</strong><br>
-  Ne. Balíček i Všechny balíčky jsou jednorázový nákup. Všechny balíčky odemknou i balíčky, které vyjdou později.</p>
-  <p><strong>Koupil jsem balíček, ale je zamčený.</strong><br>
-  V záložce Křížovky (dole) nebo v Nastavení klepněte na Obnovit nákupy. Nákup platí na všech zařízeních se stejným Apple účtem.</p>
-  <p><strong>Sdílí se nákup v rodině?</strong><br>
-  Ano, s členy rodinného sdílení Apple.</p>
-  <p><strong>Jak získat peníze zpět?</strong><br>
-  Vrácení peněz vyřizuje Apple na stránce <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
+<main>
+<section id="funkce" class="band">
+  <div class="in">
+    <div class="head">
+      <div>
+        <h2>Všechno, co od křížovky čekáte</h2>
+        <p>Klasická česká křížovka s plnou mřížkou bez černých políček. Jen pohodlnější než na papíře.</p>
+      </div>
+      <div class="arrows">
+        <button class="rb" id="sl" aria-label="Předchozí snímek">‹</button>
+        <button class="rb" id="sr" aria-label="Další snímek">›</button>
+      </div>
+    </div>
+    <div class="shots" id="shots" tabindex="0" aria-label="Snímky aplikace">
+      <figure><img src="img/02-hra.webp" alt="Rozehraná křížovka s legendami v mřížce a českou klávesnicí" loading="lazy"><figcaption><b>Zadání přímo v mřížce</b><span>Legenda je v políčku, odpověď hned u ní.</span></figcaption></figure>
+      <figure><img src="img/01-uvod.webp" alt="Úvodní obrazovka s denní křížovkou a sérií" loading="lazy"><figcaption><b>Nová křížovka každý den</b><span>Luštěte denně a držte svou sérii dní v řadě.</span></figcaption></figure>
+      <figure><img src="img/05-vyreseno.webp" alt="Vyřešená křížovka s odhalenou tajenkou" loading="lazy"><figcaption><b>Tajenka s příslovím</b><span>Na konci se odhalí celé rčení nebo výrok.</span></figcaption></figure>
+      <figure><img src="img/04-velka-mrizka.webp" alt="Velká mřížka a řádek písmen s diakritikou" loading="lazy"><figcaption><b>Háčky a čárky po ruce</b><span>Řádek Á Č Ě Í Ř Š Ú Ů Ý Ž a dlouhý stisk pro další znaky.</span></figcaption></figure>
+      <figure><img src="img/07-tmavy-rezim.webp" alt="Křížovka v tmavém režimu" loading="lazy"><figcaption><b>Čitelné ve dne i v noci</b><span>Velká písmena a tmavý režim.</span></figcaption></figure>
+      <figure><img src="img/08-balicky.webp" alt="Přehled balíčků křížovek" loading="lazy"><figcaption><b>Další křížovky v balíčcích</b><span>Třeba Historie: od faraonů po revoluci.</span></figcaption></figure>
+      <figure><img src="img/06-statistiky.webp" alt="Statistiky s body, časy a sérií" loading="lazy"><figcaption><b>Pokrok přehledně</b><span>Body, časy a série dní na jednom místě.</span></figcaption></figure>
+    </div>
+  </div>
+</section>
 
-  <h2>Soukromí</h2>
-  <p>Aplikace nesbírá žádné osobní údaje, jen anonymní statistiky používání, které jde vypnout. Podrobnosti najdete v <a href="soukromi.html">zásadách ochrany soukromí</a>.</p>
+<section id="vse" class="band">
+  <div class="in">
+    <h2>Luštěte po svém</h2>
+    <div class="cols">
+      <section>
+        <h3>Hrajte, kdy chcete</h3>
+        <ul>
+          <li>Tři obtížnosti, od mřížek 6 × 8 po velké 12 × 16 jako v časopise</li>
+          <li>Každý den nová denní křížovka</li>
+          <li>Ohýnky série za každý den, kdy luštíte</li>
+          <li>Tematické sady: Zvířata, Jídlo a pití, Příroda a počasí, Zeměpis, Doma a v rodině, Sport</li>
+          <li>Žebříčky a 17 úspěchů v Game Center</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Pohodlně jako na papíře</h3>
+        <ul>
+          <li>Česká klávesnice s řádkem Á Č Ě Í Ř Š Ú Ů Ý Ž</li>
+          <li>Na iPadu pište Apple Pencil rovnou do políček</li>
+          <li>Tajenka stále na očích, přiblížení mřížky</li>
+          <li>Tisk a uložení do PDF, řešení na druhé straně</li>
+          <li>Widget na plochu se sérií a dnešní křížovkou</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Nápověda, když je potřeba</h3>
+        <ul>
+          <li>Stupňovaná nápověda k legendě</li>
+          <li>Kontrola políčka, slova i celé křížovky</li>
+          <li>Odhalení písmene nebo celého slova</li>
+          <li>Body za vyřešení a bonus za rychlost</li>
+          <li>Sbírka vyluštěných tajenek, které pošlete přátelům</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Pro všechny generace</h3>
+        <ul>
+          <li>Velké a výrazné písmo pro slabší zrak</li>
+          <li>Světlý, tmavý a papírový vzhled</li>
+          <li>Dynamic Type a VoiceOver</li>
+          <li>Postup se ukládá sám a zálohuje do iCloudu</li>
+          <li>Žádné reklamy, žádné účty</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</section>
 
-  <footer>
-    <p>Slova vycházejí z frekvenčních seznamů Českého národního korpusu (Srovnávací frekvenční seznamy, Ústav Českého národního korpusu FF UK, Praha 2016, licence CC BY 4.0). Legendy a tajenky jsou vlastní.</p>
-    <p>© 2026 Jiří Samek a Gabriela Vymazalová</p>
-  </footer>
+<section id="cisla" class="band" aria-label="V číslech">
+  <div class="in nums">
+    <div><b>150+</b><span>křížovek zdarma</span></div>
+    <div><b>3</b><span>obtížnosti</span></div>
+    <div><b>70</b><span>křížovek v každém balíčku</span></div>
+    <div><b>0</b><span>reklam</span></div>
+  </div>
+</section>
+
+<section id="advent" class="band" hidden>
+  <div class="in">
+    <div>
+      <h2>Adventní kalendář zdarma</h2>
+      <p class="lead">Od 1. do 24. prosince se každý den otevře okénko s vánoční křížovkou. Zmeškané dny můžete kdykoli dohnat, na Štědrý den čeká velká mřížka.</p>
+    </div>
+    <div class="cal" id="cal" aria-label="Okénka adventního kalendáře"></div>
+  </div>
+</section>
+
+<section id="balicky" class="band">
+  <div class="in">
+    <h2>Další křížovky v balíčcích</h2>
+    <p class="lead">Když vám zdarma nestačí, každý balíček přidá 70 nových křížovek všech obtížností, malé i velké mřížky.</p>
+    <div class="packs">
+      <article><b>70</b><h3>Balíček 1</h3><p>Křížovky ze všech oblastí, od lehkých po těžké.</p></article>
+      <article><b>70</b><h3>Historie</h3><p>Celý o dějinách, od faraonů po sametovou revoluci.</p></article>
+      <article><b>70</b><h3>Sport</h3><p>Sportovci, disciplíny, stadiony a slavné zápasy.</p></article>
+    </div>
+    <p class="note">Jednorázový nákup, žádné předplatné. Všechny balíčky odemknou i ty, které teprve vyjdou, a sdílejí se v rodině.</p>
+  </div>
+</section>
+
+<section id="podpora" class="band">
+  <div class="in">
+    <div>
+      <h2>Podpora</h2>
+      <p>Našli jste chybu v křížovce, špatnou legendu nebo máte nápad na vylepšení? Napište nám.</p>
+      <div class="mail">
+        <a href="mailto:jismk9@gmail.com">jismk9@gmail.com</a>
+        <p>Uveďte prosím číslo křížovky (je v levém horním rohu mřížky) a model zařízení.</p>
+      </div>
+    </div>
+    <div class="faq">
+      <h3>Hraní</h3>
+      <details><summary>Jak psát písmena s diakritikou?</summary><p>Použijte řádek Á Č Ě Í Ř Š Ú Ů Ý Ž nad klávesnicí, nebo podržte písmeno (například podržením E nabídnete É a Ě). Na křížení musí diakritika přesně sedět, Ř je jiné písmeno než R.</p></details>
+      <details><summary>Jak přepnout směr slova?</summary><p>Klepněte znovu na stejné políčko, nebo klepněte přímo na legendu.</p></details>
+      <details><summary>Kurzor přeskakuje písmena, která už v mřížce jsou. Jak to změnit?</summary><p>V Nastavení (Hra) vypněte Přeskakovat vyplněná políčka. Kurzor pak půjde vždy na další políčko a vyplněné písmeno můžete přepsat.</p></details>
+      <details><summary>Dá se psát tužkou Apple Pencil?</summary><p>Ano, na iPadu pište písmena tužkou rovnou do políček, klidně celé slovo najednou. Klávesnice se schová a vrátíte ji tlačítkem vedle legendy. Aby šly psát háčky a čárky, přidejte si v Nastavení iPadu (Obecné, Klávesnice) českou klávesnici.</p></details>
+      <details><summary>Písmo je pro mě malé.</summary><p>V Nastavení zvětšete text v mřížce, nebo zapněte Velké a výrazné písmo. To přidá tučnější legendy, silnější čáry a vyšší kontrast.</p></details>
+      <details><summary>Jak změnit vzhled?</summary><p>V Nastavení (Vzhled) zapněte Papírový vzhled, pozadí i mřížka pak vypadají jako papír z časopisu. Projeví se ve světlém režimu, tmavý režim zůstává tmavý.</p></details>
+      <details><summary>Jde křížovku vytisknout?</summary><p>Ano. Ve hře otevřete nabídku „…“ a zvolte Vytisknout nebo Uložit jako PDF. Na druhé straně je řešení. Ikonou tiskárny v seznamu křížovek si připravíte Sešit k tisku s více křížovkami najednou. QR kód na výtisku otevře stejnou křížovku v aplikaci.</p></details>
+      <details><summary>Co je série a ohýnek?</summary><p>Série jsou dny v řadě, kdy vyřešíte aspoň jednu křížovku. Každý týden máte jeden volný den, který sérii nepřeruší. Když hrozí, že ohýnek zhasne, aplikace vám v 17:00 připomene, ať si zaluštíte. Připomínky zapnete nebo vypnete v Nastavení.</p></details>
+      <details><summary>Kde najdu vyluštěné tajenky?</summary><p>V záložce Statistiky ve Sbírce tajenek. Můžete v nich hledat, třídit je podle druhu a kteroukoli poslat přátelům jako obrázek.</p></details>
+      <h3>Postup a internet</h3>
+      <details><summary>Ztratí se můj postup?</summary><p>Rozehrané křížovky se ukládají automaticky v zařízení a zálohují do vašeho iCloudu, takže se přenesou i na další iPhone nebo iPad se stejným Apple účtem. Zálohu můžete vypnout v Nastavení.</p></details>
+      <details><summary>Potřebuje aplikace internet?</summary><p>Ke hraní ne, všechny křížovky jsou součástí aplikace. Internet je potřeba jen při nákupu balíčku.</p></details>
+      <h3>Adventní kalendář</h3>
+      <details><summary>Jak adventní kalendář funguje?</summary><p>Od 1. do 24. prosince se každý den otevře jedno okénko s vánoční křížovkou, zdarma. Kalendář najdete na úvodní obrazovce. Zmeškané dny můžete kdykoli dohnat, dopředu se okénka otevřít nedají. Po 6. lednu zůstanou všechny vánoční křížovky v záložce Křížovky jako sada Vánoce.</p></details>
+      <details><summary>Jde vypnout padající sníh?</summary><p>Ano, v Nastavení (Vzhled) vypněte Vánoční výzdobu. Adventní kalendář zůstane. Když máte v systému zapnuté Omezit pohyb, sníh nepadá.</p></details>
+      <h3>Balíčky a nákupy</h3>
+      <details><summary>Co je v balíčku?</summary><p>70 nových křížovek všech obtížností, malé i velké mřížky. Balíček Historie je celý o dějinách, balíček Sport o sportu. Balíčky najdete v záložce Křížovky.</p></details>
+      <details><summary>Je to předplatné?</summary><p>Ne. Balíček i Všechny balíčky jsou jednorázový nákup. Všechny balíčky odemknou i balíčky, které vyjdou později.</p></details>
+      <details><summary>Koupil jsem balíček, ale je zamčený.</summary><p>V záložce Křížovky (dole) nebo v Nastavení klepněte na Obnovit nákupy. Nákup platí na všech zařízeních se stejným Apple účtem.</p></details>
+      <details><summary>Sdílí se nákup v rodině?</summary><p>Ano, s členy rodinného sdílení Apple.</p></details>
+      <details><summary>Jak získat peníze zpět?</summary><p>Vrácení peněz vyřizuje Apple na stránce <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p></details>
+      <h3>Soukromí</h3>
+      <details><summary>Co aplikace o mně sbírá?</summary><p>Žádné osobní údaje, jen anonymní statistiky používání, které jde vypnout. Podrobnosti najdete v <a href="soukromi.html">zásadách ochrany soukromí</a>.</p></details>
+    </div>
+  </div>
+</section>
 </main>
+
+<footer class="band">
+  <div class="in">
+    <div>
+      <div class="brand"><img src="ikona.svg" alt="">iKřížovky</div>
+      <p>© 2026 Jiří Samek a Gabriela Vymazalová</p>
+      <p><a href="soukromi.html">Zásady ochrany soukromí</a> · <a href="https://apps.apple.com/cz/app/id6817688242">App Store</a></p>
+    </div>
+    <p>Slova vycházejí z frekvenčních seznamů Českého národního korpusu (Srovnávací frekvenční seznamy, Ústav Českého národního korpusu FF UK, Praha 2016, licence CC BY 4.0). Legendy a tajenky jsou vlastní.</p>
+  </div>
+</footer>
+
+<script>
+{
+// Křížovka č. 1 z aplikace (data/puzzles/kriz-6x8-d1-s0001.json). Legenda: [id, řádek, sloupec, směr r/d, část s/t/b, text]
+const P={num:1,cells:["######","#ANODA","#KABEL","#TJ#NE","#ADA##","##EURO","#A#TÁT","#ŠKODA"],
+clues:[["c6",1,0,"r","s","Kladná elektroda"],["c7",2,0,"r","s","Vodič"],["c8",3,0,"r","s","To jest (zkr.)"],["c9",3,3,"r","t","Záporná odpověď"],["c11",4,0,"r","s","Ženské jméno"],["c14",5,1,"r","t","Evropská měna"],["c16",6,0,"r","s","Slučovací spojka"],["c17",6,2,"r","t","Rozpouštět se na slunci"],["c19",7,0,"r","s","Újma"],
+["c1",0,1,"d","s","Spisy"],["c2",0,2,"d","s","1. díl tajenky"],["c3",0,3,"d","s","Sibiřská řeka"],["c4",0,4,"d","s","Opak noci"],["c5",0,5,"d","s","Odporovací spojka"],["c10",3,3,"d","b","Osobní vůz"],["c12",4,4,"d","s","Potěšený"],["c13",4,5,"d","s","Mužské jméno"],["c15",5,1,"d","b","Město v Čechách"],["c18",6,2,"d","b","Předložka"]],
+marks:[[5,0]],sol:"c2"};
+const G=P.cells.map(s=>[...s]),R=G.length,C=G[0].length,K=(r,c)=>r+','+c;
+const clues=P.clues.map(([id,r,c,d,p,t])=>{const cells=[];let y=r+(d=='d'),x=c+(d=='r');while(y<R&&x<C&&G[y][x]!='#'){cells.push(K(y,x));d=='d'?y++:x++}return{id,r,c,d,p,t,cells}});
+const by=Object.fromEntries(clues.map(x=>[x.id,x])),at={};
+clues.forEach(cl=>cl.cells.forEach(k=>{(at[k]??={})[cl.d]=cl}));
+const sol=new Set(by[P.sol].cells),ans=k=>{const[r,c]=k.split(',');return G[r][c]};
+const letters=Object.keys(at),KEY='ikr-demo-1';
+let st;try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!st||!by[st.cl])st={e:{},x:{},v:{},cl:'c6',i:0};
+const $=id=>document.getElementById(id),grid=$('grid'),game=$('game');
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const cur=()=>by[st.cl],ck=()=>cur().cells[st.i];
+const esc=s=>s.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const solved=()=>letters.every(k=>st.e[k]==ans(k));
+
+function render(){
+  const cl=cur(),w=new Set(cl.cells),c0=ck();
+  grid.innerHTML=G.map((row,r)=>row.map((ch,c)=>{
+    const k=K(r,c);
+    if(ch=='#'){
+      if(!r&&!c)return`<div class="lg corner">${P.num}</div>`;
+      const ps=clues.filter(x=>x.r==r&&x.c==c).sort((a,b)=>a.p<b.p?1:-1);
+      const dot=P.marks.some(m=>m[0]==r&&m[1]==c)?'<span class="dot">●</span>':'';
+      return`<div class="lg">${ps.map(x=>`<button class="pt ${x.p}${x.id==cl.id?' on':''}${x.id==P.sol?' sl':''}" data-cl="${x.id}" lang="cs" aria-label="Legenda ${esc(x.t)}">${esc(x.t)}<i class="${x.d}"></i></button>`).join('')}${dot}</div>`;
+    }
+    const cls=['lt',sol.has(k)&&'s',w.has(k)&&'w',k==c0&&'c',st.x[k]&&'x',st.v[k]&&'r'].filter(Boolean).join(' ');
+    return`<button class="${cls}" data-k="${k}" aria-label="Políčko ${r}, ${c}${st.e[k]?', '+st.e[k]:''}">${st.e[k]||''}</button>`;
+  }).join('')).join('');
+  $('dir').textContent=(cl.d=='r'?'→ Vodorovně, ':'↓ Svisle, ')+cl.cells.length+(cl.cells.length==1?' písmeno':cl.cells.length<5?' písmena':' písmen');
+  $('clue').textContent=cl.t;
+  $('taj').innerHTML='„Kdo hledá, <b>'+by[P.sol].cells.map(k=>st.e[k]||'_').join('')+'</b>.“';
+  $('win').hidden=!st.done;
+}
+function pick(id,i){st.cl=id;st.i=i??Math.max(0,by[id].cells.findIndex(k=>!st.e[k]));render();save()}
+function tapCell(k){
+  const a=at[k],cl=cur();
+  if(k==ck()){const o=a[cl.d=='r'?'d':'r'];if(o)return pick(o.id,o.cells.indexOf(k))}
+  const n=a[cl.d]||a.r||a.d;pick(n.id,n.cells.indexOf(k));
+}
+function nextOpen(){
+  const n=clues.length,s=clues.indexOf(cur());
+  for(let j=1;j<=n;j++){const cl=clues[(s+j)%n],i=cl.cells.findIndex(k=>!st.e[k]);if(i>=0)return pick(cl.id,i)}
+}
+function advance(){
+  const cl=cur();
+  for(let j=st.i+1;j<cl.cells.length;j++)if(!st.e[cl.cells[j]]){st.i=j;return}
+  if(cl.cells.every(k=>st.e[k]))nextOpen();else if(st.i<cl.cells.length-1)st.i++;
+}
+function put(L,rev){
+  if(st.done)return;const k=ck();st.e[k]=L;delete st.x[k];if(rev)st.v[k]=1;else delete st.v[k];
+  advance();if(solved())st.done=true;render();save();
+}
+function back(){
+  if(st.done)return;let k=ck();
+  if(!st.e[k]&&st.i>0){st.i--;k=ck()}
+  delete st.e[k];delete st.x[k];delete st.v[k];render();save();
+}
+function step(d){const n=clues.length,cl=clues[(clues.indexOf(cur())+d+n)%n];pick(cl.id)}
+
+grid.addEventListener('click',e=>{const b=e.target.closest('[data-k],[data-cl]');if(!b)return;b.dataset.k?tapCell(b.dataset.k):pick(b.dataset.cl)});
+const rows=['ÁČĚÍŘŠÚŮÝŽ','QWERTZUIOP','ASDFGHJKL','YXCVBNM'];
+$('kb').innerHTML=rows.map((r,i)=>`<div${i?'':' class="a"'}>${[...r].map(ch=>`<button data-l="${ch}">${ch}</button>`).join('')}${i==3?'<button class="bs" data-l="⌫" aria-label="Smazat">⌫</button>':''}</div>`).join('');
+$('kb').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;b.dataset.l=='⌫'?back():put(b.dataset.l)});
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('chk').onclick=()=>{letters.forEach(k=>{if(st.e[k]&&st.e[k]!=ans(k))st.x[k]=1});render();save()};
+$('rev').onclick=()=>put(ans(ck()),true);
+const reset=()=>{st={e:{},x:{},v:{},cl:'c6',i:0};render();save()};
+$('rst').onclick=reset;$('again').onclick=reset;
+
+// Fyzická klávesnice funguje, když hráč naposledy klepl do křížovky.
+let active=false;
+document.addEventListener('pointerdown',e=>{active=game.contains(e.target)});
+document.addEventListener('keydown',e=>{
+  if(!active||e.metaKey||e.ctrlKey||e.altKey)return;
+  const L=e.key.length==1&&e.key.toLocaleUpperCase('cs');
+  if(L&&/^[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ]$/.test(L)){put(L);e.preventDefault()}
+  else if(e.key=='Backspace'){back();e.preventDefault()}
+  else if(e.key=='Tab'){step(e.shiftKey?-1:1);e.preventDefault()}
+  else if(e.key=='ArrowRight'||e.key=='ArrowDown'){if(st.i<cur().cells.length-1){st.i++;render()}e.preventDefault()}
+  else if(e.key=='ArrowLeft'||e.key=='ArrowUp'){if(st.i>0){st.i--;render()}e.preventDefault()}
+});
+render();
+
+// Snímky: šipky posouvají o jeden snímek
+const sh=$('shots'),by1=d=>{const f=sh.querySelector('figure');sh.scrollBy({left:d*(f.offsetWidth+24),behavior:'smooth'})};
+$('sl').onclick=()=>by1(-1);$('sr').onclick=()=>by1(1);
+sh.addEventListener('keydown',e=>{if(e.key=='ArrowRight'){by1(1);e.preventDefault()}if(e.key=='ArrowLeft'){by1(-1);e.preventDefault()}});
+
+// Adventní kalendář se ukáže jen od 1. 12. do 6. 1.
+const now=new Date(),m=now.getMonth(),d=now.getDate();
+if(m==11||(m==0&&d<=6)){
+  const today=m==11?d:25;
+  $('advent').hidden=false;
+  $('cal').innerHTML=Array.from({length:24},(_,i)=>{const n=i+1;return`<span class="${n==24&&today>=24?'x':n<today?'o':n==today?'t':''}">${n}</span>`}).join('');
+}
+}
+</script>
 </body>
 </html>
